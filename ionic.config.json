@@ -1,0 +1,7 @@
+{
+  "name": "lugares-turisticos-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
