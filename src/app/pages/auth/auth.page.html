@@ -1,0 +1,43 @@
+<ion-content class="ion-padding" color="light">
+  <div class="auth-wrapper">
+    <div class="auth-container premium-card">
+      <div class="auth-header">
+        <ion-icon name="location-outline" color="primary"></ion-icon>
+        <h2>{{ isLogin ? 'Bienvenido de vuelta' : 'Crea tu cuenta' }}</h2>
+        <p>{{ isLogin ? 'Inicia sesión para continuar' : 'Únete a Lugares Turísticos' }}</p>
+      </div>
+
+      <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+          <ion-input formControlName="username" type="text" placeholder="Usuario"></ion-input>
+        </ion-item>
+        <div class="error-msg" *ngIf="authForm.get('username')?.touched && authForm.get('username')?.invalid">
+          Usuario inválido (mín. 3 caracteres)
+        </div>
+
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+          <ion-input formControlName="password" type="password" placeholder="Contraseña"></ion-input>
+        </ion-item>
+        <div class="error-msg" *ngIf="authForm.get('password')?.touched && authForm.get('password')?.invalid">
+          Contraseña inválida (mín. 6 caracteres)
+        </div>
+
+        <ion-button expand="block" type="submit" class="ion-margin-top submit-btn" [disabled]="isLoading">
+          {{ isLogin ? 'Ingresar' : 'Registrarse' }}
+        </ion-button>
+      </form>
+
+      <div class="auth-footer">
+        <p>
+          {{ isLogin ? '¿No tienes cuenta?' : '¿Ya tienes cuenta?' }}
+          <a (click)="toggleMode()">{{ isLogin ? 'Regístrate aquí' : 'Inicia sesión' }}</a>
+        </p>
+        <ion-button fill="clear" routerLink="/home" color="medium" class="skip-btn">
+          Explorar sin iniciar sesión <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

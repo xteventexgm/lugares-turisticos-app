@@ -1,0 +1,115 @@
+<ion-header class="ion-no-border" transparent>
+  <ion-toolbar color="transparent" class="absolute-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    
+    <ion-buttons slot="end" *ngIf="authService.isAdmin && place">
+      <ion-button (click)="editPlace()" color="light">
+        <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button (click)="deletePlace()" color="danger">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" color="light">
+  
+  <div *ngIf="isLoading" class="loading-state">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <div *ngIf="place && !isLoading" class="detail-container">
+    <div class="hero-image">
+      <img [src]="place.imageUrl" [alt]="place.name" onerror="this.src='assets/placeholder.png'"/>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>{{ place.name }}</h1>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <!-- Info Grid -->
+      <div class="info-grid">
+        <div class="info-item">
+          <ion-icon name="pricetag-outline" color="tertiary"></ion-icon>
+          <span>{{ place.category || 'General' }}</span>
+        </div>
+        <div class="info-item">
+          <ion-icon name="star-outline" color="warning"></ion-icon>
+          <span>{{ place.rating || 0 }} / 5.0</span>
+        </div>
+        <div class="info-item">
+          <ion-icon name="map-outline" color="primary"></ion-icon>
+          <span>{{ place.country || 'Ubicación' }}</span>
+        </div>
+      </div>
+
+      <div class="description-section">
+        <p>{{ place.description }}</p>
+      </div>
+
+      <!-- Location Section -->
+      <div class="location-section" *ngIf="place.address || place.mapUrl">
+        <div class="section-header">
+          <h2>Ubicación</h2>
+        </div>
+        <div class="address-card">
+          <ion-icon name="location" color="danger"></ion-icon>
+          <div class="address-text">
+            <h4>{{ place.city ? place.city + ', ' : '' }}{{ place.region }}</h4>
+            <p>{{ place.address }}</p>
+          </div>
+          <ion-button *ngIf="place.mapUrl" [href]="place.mapUrl" target="_blank" fill="clear" color="primary">
+            <ion-icon name="navigate" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Comentarios ({{ place.comments?.length || 0 }})</h2>
+      </div>
+
+      <div class="comments-list">
+        <div class="empty-comments" *ngIf="!place.comments || place.comments.length === 0">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+          <p>Sé el primero en comentar.</p>
+        </div>
+
+        <ion-card *ngFor="let comment of place.comments" class="comment-card">
+          <ion-item lines="none">
+            <ion-avatar slot="start">
+              <div class="avatar-placeholder">{{ comment.username.charAt(0).toUpperCase() }}</div>
+            </ion-avatar>
+            <ion-label>
+              <h3>{{ comment.username }}</h3>
+              <p class="comment-date">{{ comment.date | date:'short' }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-card-content>
+            {{ comment.text }}
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Comment Input Fixed at Bottom -->
+<ion-footer *ngIf="place && !isLoading" class="ion-no-border">
+  <ion-toolbar color="light">
+    <div class="comment-input-container">
+      <ion-input 
+        [(ngModel)]="newCommentText" 
+        placeholder="Escribe un comentario..." 
+        class="custom-input"
+        (keyup.enter)="addComment()"
+      ></ion-input>
+      <ion-button fill="clear" (click)="addComment()" [disabled]="!newCommentText.trim() || isCommenting">
+        <ion-icon name="send" slot="icon-only" color="primary"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
